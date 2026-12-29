@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>暮窗</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;color:#202329;background:white;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{max-width:1320px;margin:auto;padding:clamp(22px,5.5vw,82px);overflow-wrap:anywhere}
+header,nav,footer{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+nav{justify-content:flex-end;flex-wrap:wrap;gap:10px 25px;padding-top:7px}
+a{color:#545b66;text-decoration:none;font-size:14px}a:hover,a:focus-visible{color:#0a61b9;text-decoration:underline}
+time{display:block;letter-spacing:-.055em;font-size:clamp(54px,6.7vw,98px);font-weight:250;line-height:1;font-variant-numeric:tabular-nums}
+#day{display:block;white-space:nowrap;color:#535861;font-size:14px;letter-spacing:.08em;padding:12px 0 0 4px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,32%);min-height:68svh;align-items:center;gap:4vw;padding:60px 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,6.7vw,104px);letter-spacing:-.04em;line-height:1.15;font-weight:550}
+p{color:#505660;white-space:pre-wrap;line-height:1.9;max-width:44em;margin-top:16px}main p{font-size:clamp(16px,1.4vw,20px);max-width:32em}
+svg{display:block;width:100%;height:auto;overflow:visible}
+section{display:grid;grid-template-columns:24% 1fr;gap:16px;border-top:1px solid #dce0e6;padding:44px 0 68px}
+h2{font-weight:500;color:#555e6b;font-size:17px}h3{font-weight:550;font-size:clamp(20px,2.3vw,30px);line-height:1.45}
+article+article{border-top:1px solid #edeff2;margin-top:28px;padding-top:28px}footer{padding-top:28px;color:#6b7180;border-top:1px solid #dce0e6;font-size:13px}
+@media(max-width:680px){header{flex-direction:column;gap:24px}nav{justify-content:flex-start;gap:18px}main{grid-template-columns:1fr;min-height:62svh;gap:35px;padding:60px 0 46px}main svg{max-width:170px;justify-self:end}section{grid-template-columns:1fr;gap:22px;padding:32px 0 48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="top"><header><div><time id="clock"></time><span id="day"></span></div><nav aria-label="目录"><a href="#section-0">作品</a><a href="#section-1">随笔</a></nav></header>
+<main><div><h1>暮窗</h1><p>一个记录作品与日常的个人空间。</p></div>
+<svg aria-hidden="true" viewBox="0 0 320 310" fill="none">
+<defs><linearGradient id="sky" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#d8e8fa"/><stop offset=".62" stop-color="#f3f4fa"/><stop offset="1" stop-color="#ffe3c9"/></linearGradient><clipPath id="window"><path d="M50 284V130a110 110 0 0 1 220 0v154Z"/></clipPath></defs>
+<g clip-path="url(#window)"><path fill="url(#sky)" d="M0 0h320v310H0z"/><circle cx="194" cy="156" r="32" fill="#fffdf7"/>
+<path d="M0 226Q100 176 177 206T320 175V320H0Z" fill="#c9d4e4"/><path d="M0 212Q110 245 191 221T320 238V320H0Z" fill="#a8bccf"/>
+<path d="M0 251Q80 222 229 261T320 260V320H0Z" fill="#819ab4"/>
+<path stroke="#fff" stroke-width="5" d="M117 0v300M0 183h320"/></g>
+<path stroke="#d5dce5" stroke-width="1.5" d="M43 288V130a117 117 0 0 1 234 0v158M27 290h266"/><path stroke="#596a82" stroke-width="1.6" stroke-linecap="round" d="M148 105q4 0 7 4q3-4 8-4m4-14q3 0 5 3q2-3 6-3"/></svg></main>
+<section id="section-0"><h2>作品</h2><div><article><h3>暮窗 · 个人工作站</h3><p>把计划、学习和项目放进同一扇窗。每天打开它，先看看今天要做什么。</p></article></div></section><section id="section-1"><h2>随笔</h2><div><article><h3>留一点空白</h3><p>我把时钟挪到左上角，把常用的按钮收在下方。桌面空出来，窗外的光就有了位置。</p></article></div></section><footer><span>暮窗</span><a href="#top">回到顶部 ↑</a></footer>
+<script>
+function update(){const d=new Date(),fmt=new Intl.DateTimeFormat("zh-CN",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+document.getElementById("clock").textContent=fmt.format(d);
+document.getElementById("day").textContent=d.toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric",weekday:"long"});}
+update();setInterval(update,10000);document.addEventListener("visibilitychange",update);
+</script></body></html>
